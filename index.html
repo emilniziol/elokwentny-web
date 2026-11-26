@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Elokwentny – codzienna zagadka z trudnych polskich słów</title>
+  <meta name="description" content="Codziennie jedno trudne lub rzadkie polskie słowo. Przeczytaj definicję i odgadnij je litera po literze. Darmowa gra słowna w przeglądarce i na Androidzie.">
+  <meta name="theme-color" content="#5136D6">
+  <link rel="canonical" href="https://elokwentny.pl/">
+  <link rel="icon" type="image/png" href="img/icon.png">
+  <link rel="apple-touch-icon" href="img/icon.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pl_PL">
+  <meta property="og:title" content="Elokwentny – jedno trudne słowo dziennie">
+  <meta property="og:description" content="Przeczytaj definicję i odgadnij słowo dnia. Sprawdź, jak bogate masz słownictwo!">
+  <meta property="og:url" content="https://elokwentny.pl/">
+  <meta property="og:image" content="https://elokwentny.pl/img/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="top">
+      <a class="brand" href="./" aria-label="Elokwentny – strona główna">
+        <img src="img/icon.png" alt="" width="40" height="40">
+        <span>Elokwentny</span>
+      </a>
+      <div class="top-right">
+        <div class="pill streak" id="streak" title="Seria dni z rzędu">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2c1 3.5 4.5 5.5 4.5 10a4.5 4.5 0 0 1-9 0c0-1.8.8-3.2 1.8-4.2.2 1.4 1 2.4 2.2 2.7C10.6 8 11.3 5 12 2z" fill="currentColor"/></svg>
+          <b id="streakValue">0</b>
+        </div>
+        <button class="icon-btn" id="helpBtn" type="button" aria-label="Jak grać?">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M9.6 9.3a2.5 2.5 0 1 1 3.6 2.3c-.8.4-1.2.9-1.2 1.8v.4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/><circle cx="12" cy="17.2" r="1.3" fill="currentColor"/></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="main" id="main">
+      <p class="date" id="dateLabel">Słowo dnia</p>
+
+      <section class="card" id="clueCard" aria-live="polite">
+        <div class="chips">
+          <span class="chip chip-primary" id="posChip"></span>
+          <span class="chip" id="lenChip"></span>
+          <span class="stars" id="stars" aria-label="Trudność"></span>
+        </div>
+        <p class="definition" id="definition">Ładowanie…</p>
+        <div class="example" id="exampleBox" hidden>
+          <p class="example-label">Przykład użycia</p>
+          <p class="example-text" id="exampleText"></p>
+        </div>
+      </section>
+
+      <div class="tiles" id="tiles" role="group" aria-label="Litery słowa"></div>
+
+      <div id="playArea">
+        <div class="hints">
+          <button class="hint" id="hintLetter" type="button">
+            <span class="hint-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a7 7 0 0 0-4 12.7V17a1 1 0 0 0 1 1h6a1 1 0 0 0 1-1v-2.3A7 7 0 0 0 12 2zM9 20h6v1a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z" fill="currentColor"/></svg>Litera</span>
+            <span class="hint-left" id="hintLetterLeft"></span>
+          </button>
+          <button class="hint" id="hintCheck" type="button">
+            <span class="hint-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5l5 5L20 6.5" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>Sprawdź litery</span>
+            <span class="hint-left" id="hintCheckLeft"></span>
+          </button>
+          <button class="hint" id="hintExample" type="button">
+            <span class="hint-title"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5.5C5.5 4 8.5 4 11 5.5V20c-2.5-1.5-5.5-1.5-8 0zM13 5.5c2.5-1.5 5.5-1.5 8 0V20c-2.5-1.5-5.5-1.5-8 0z" fill="currentColor"/></svg>Przykład</span>
+            <span class="hint-left" id="hintExampleLeft"></span>
+          </button>
+        </div>
+        <button class="give-up" id="giveUp" type="button">Poddaję się</button>
+      </div>
+
+      <section class="result" id="result" hidden>
+        <h1 class="result-title" id="resultTitle"></h1>
+        <p class="result-word" id="resultWord"></p>
+        <p class="result-def" id="resultDef"></p>
+        <p class="result-example" id="resultExample"></p>
+        <div class="stats">
+          <div><b id="statStreak">0</b><span>seria dni</span></div>
+          <div><b id="statBest">0</b><span>najdłuższa seria</span></div>
+          <div><b id="statSolved">0</b><span>odgadnięte</span></div>
+        </div>
+        <button class="btn btn-primary" id="shareBtn" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="18" cy="5.5" r="2.8" fill="currentColor"/><circle cx="6" cy="12" r="2.8" fill="currentColor"/><circle cx="18" cy="18.5" r="2.8" fill="currentColor"/><path d="M8.4 10.7l7.2-3.9M8.4 13.3l7.2 3.9" stroke="currentColor" stroke-width="2"/></svg>
+          Udostępnij wynik
+        </button>
+        <p class="countdown">Nowe słowo za <b id="countdown">--:--:--</b></p>
+      </section>
+
+      <section class="promo" id="promo">
+        <img src="img/icon.png" alt="" width="56" height="56">
+        <div class="promo-text">
+          <b>Chcesz więcej słów?</b>
+          <span>W aplikacji: trening bez limitu, słowniczek i przypomnienie o słowie dnia.</span>
+        </div>
+        <a class="btn btn-gold" id="playLink" href="https://play.google.com/store/apps/details?id=pl.elokwentny.app&amp;utm_source=elokwentny.pl&amp;utm_medium=web" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>
+          Pobierz z Google Play
+        </a>
+      </section>
+
+      <footer class="footer">
+        <a href="polityka-prywatnosci.html">Polityka prywatności</a>
+        <span>·</span>
+        <span>© gigi hiu</span>
+      </footer>
+    </main>
+
+    <div class="keyboard" id="keyboard" aria-label="Klawiatura"></div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <div class="modal" id="helpModal" hidden>
+    <div class="modal-dim" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="helpTitle">
+      <h2 id="helpTitle">Jak grać?</h2>
+      <ol class="steps">
+        <li><b>Przeczytaj definicję.</b> Codziennie czeka jedno trudne lub rzadkie polskie słowo.</li>
+        <li><b>Wpisz słowo</b> litera po literze. Dotknij pola, aby poprawić wybraną literę.</li>
+        <li><b>Utknąłeś?</b> Odsłoń literę, sprawdź wpisane litery albo zobacz przykład użycia.</li>
+        <li><b>Wracaj codziennie</b> – seria dni z rzędu rośnie z każdym odgadniętym słowem.</li>
+      </ol>
+      <p class="modal-note">Słowo dnia jest takie samo na stronie i w aplikacji Elokwentny.</p>
+      <button class="btn btn-primary" type="button" data-close>Gramy!</button>
+    </div>
+  </div>
+
+  <div class="modal" id="confirmModal" hidden>
+    <div class="modal-dim" data-close></div>
+    <div class="modal-panel" role="dialog" aria-modal="true" aria-labelledby="confirmTitle">
+      <h2 id="confirmTitle">Poddać się?</h2>
+      <p class="modal-note">Zobaczysz dzisiejsze słowo, ale seria dni zostanie przerwana.</p>
+      <button class="btn btn-danger" type="button" id="confirmYes">Pokaż słowo</button>
+      <button class="btn btn-ghost" type="button" data-close>Gram dalej</button>
+    </div>
+  </div>
+
+  <canvas class="confetti" id="confetti" aria-hidden="true"></canvas>
+
+  <noscript><p class="noscript">Gra wymaga włączonej obsługi JavaScriptu.</p></noscript>
+  <script src="app.js"></script>
+</body>
+</html>
