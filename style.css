@@ -197,6 +197,18 @@ svg { width: 1.2em; height: 1.2em; flex-shrink: 0; }
 .promo-text span { font-size: 14px; color: var(--muted); line-height: 1.35; }
 .promo .btn { grid-column: 1 / -1; height: 50px; font-size: 17px; }
 
+/* ---------- O grze / FAQ ---------- */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.about { margin-top: 26px; padding: 4px 4px 0; line-height: 1.55; font-size: 16px; }
+.about h2 { font-size: 20px; margin: 18px 0 8px; }
+.about p { margin: 0 0 10px; color: var(--ink); }
+.about details {
+  background: var(--card); border-radius: 16px; border-bottom: 3px solid var(--card-edge);
+  margin-bottom: 8px; padding: 0 16px;
+}
+.about summary { cursor: pointer; font-weight: 800; padding: 13px 0; list-style-position: inside; }
+.about details p { color: var(--muted); padding-bottom: 6px; }
+
 .footer { display: flex; justify-content: center; gap: 8px; margin: 22px 0 6px; font-size: 13px; color: var(--faint); }
 .footer a { color: var(--muted); }
 

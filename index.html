@@ -19,6 +19,55 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="stylesheet" href="style.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebSite",
+        "@id": "https://elokwentny.pl/#website",
+        "url": "https://elokwentny.pl/",
+        "name": "Elokwentny",
+        "inLanguage": "pl-PL",
+        "publisher": { "@id": "https://elokwentny.pl/#publisher" }
+      },
+      {
+        "@type": "Organization",
+        "@id": "https://elokwentny.pl/#publisher",
+        "name": "gigi hiu",
+        "url": "https://emilniziol.github.io/",
+        "logo": "https://elokwentny.pl/img/icon.png"
+      },
+      {
+        "@type": ["VideoGame", "WebApplication"],
+        "@id": "https://elokwentny.pl/#game",
+        "name": "Elokwentny",
+        "url": "https://elokwentny.pl/",
+        "description": "Codzienna gra słowna: przeczytaj definicję trudnego lub rzadkiego polskiego słowa i odgadnij je litera po literze.",
+        "image": "https://elokwentny.pl/img/og.png",
+        "inLanguage": "pl",
+        "genre": ["Gra słowna", "Łamigłówka", "Edukacja"],
+        "gamePlatform": ["Przeglądarka internetowa", "Android"],
+        "applicationCategory": "GameApplication",
+        "operatingSystem": "Dowolny (przeglądarka)",
+        "isAccessibleForFree": true,
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+        "publisher": { "@id": "https://elokwentny.pl/#publisher" }
+      },
+      {
+        "@type": "MobileApplication",
+        "name": "Elokwentny",
+        "operatingSystem": "Android",
+        "applicationCategory": "GameApplication",
+        "inLanguage": "pl",
+        "installUrl": "https://play.google.com/store/apps/details?id=pl.elokwentny.app",
+        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "PLN" },
+        "publisher": { "@id": "https://elokwentny.pl/#publisher" }
+      }
+    ]
+  }
+  </script>
 </head>
 <body>
   <div class="app" id="app">
@@ -39,6 +88,7 @@
     </header>
 
     <main class="main" id="main">
+      <h1 class="sr-only">Elokwentny – codzienna gra słowna: odgadnij trudne polskie słowo dnia</h1>
       <p class="date" id="dateLabel">Słowo dnia</p>
 
       <section class="card" id="clueCard" aria-live="polite">
@@ -75,7 +125,7 @@
       </div>
 
       <section class="result" id="result" hidden>
-        <h1 class="result-title" id="resultTitle"></h1>
+        <h2 class="result-title" id="resultTitle"></h2>
         <p class="result-word" id="resultWord"></p>
         <p class="result-def" id="resultDef"></p>
         <p class="result-example" id="resultExample"></p>
@@ -101,6 +151,38 @@
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3.5v17l14-8.5z" fill="currentColor"/></svg>
           Pobierz z Google Play
         </a>
+      </section>
+
+      <section class="about" aria-labelledby="aboutTitle">
+        <h2 id="aboutTitle">O grze</h2>
+        <p><b>Elokwentny</b> to darmowa gra słowna dla miłośników polszczyzny. Codziennie czeka na Ciebie jedno trudne lub rzadkie polskie słowo – czytasz jego definicję i zgadujesz je litera po literze, trochę jak w krzyżówce. To prosty sposób, żeby poszerzyć słownictwo i poznać słowa, których na co dzień się nie słyszy.</p>
+        <p>W bazie jest ponad 700 słów – od „buńczuczny” i „jowialny” po „prestidigitator”. Słowo dnia jest takie samo na stronie i w aplikacji na Androida, więc możesz porównać wynik ze znajomymi.</p>
+
+        <h2>Najczęstsze pytania</h2>
+        <details>
+          <summary>Jak grać w Elokwentny?</summary>
+          <p>Przeczytaj definicję i wpisz słowo na klawiaturze. Dotknij pola, aby poprawić wybraną literę. Gdy utkniesz, możesz odsłonić literę, sprawdzić wpisane litery albo zobaczyć przykład użycia słowa w zdaniu.</p>
+        </details>
+        <details>
+          <summary>Czy gra jest darmowa?</summary>
+          <p>Tak. Na stronie grasz za darmo, bez rejestracji i bez reklam. Aplikacja na Androida też jest darmowa – dodatkowe monety na podpowiedzi można w niej zdobyć, oglądając krótką reklamę.</p>
+        </details>
+        <details>
+          <summary>Kiedy pojawia się nowe słowo?</summary>
+          <p>Codziennie o północy. Licznik pod wynikiem pokazuje, ile zostało do następnego słowa dnia.</p>
+        </details>
+        <details>
+          <summary>Czy mój postęp się zapisuje?</summary>
+          <p>Tak – seria dni i liczba odgadniętych słów zapisują się w Twojej przeglądarce na tym urządzeniu. Nie trzeba zakładać konta.</p>
+        </details>
+        <details>
+          <summary>Czym różni się aplikacja od strony?</summary>
+          <p>W aplikacji na Androida jest dodatkowo trening bez limitu, słowniczek odgadniętych słów i codzienne przypomnienie o nowym słowie.</p>
+        </details>
+        <details>
+          <summary>Skąd pochodzą słowa?</summary>
+          <p>To starannie wybrane trudne, rzadkie i dawne polskie słowa – każde z definicją i przykładem użycia. Regularnie dochodzą nowe.</p>
+        </details>
       </section>
 
       <footer class="footer">
